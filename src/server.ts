@@ -41,7 +41,7 @@ async function main() {
 
   const port = Number(process.env.PORT ?? 3000);
   const server = app.listen(port, '0.0.0.0', () => {
-    console.log(`Anon Arabic Store running on http://0.0.0.0:${port}`);
+    console.log(`Al-Souq Al-Kabeer store running on http://0.0.0.0:${port}`);
   });
 
   let shuttingDown = false;

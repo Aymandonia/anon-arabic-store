@@ -4,12 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#ff6b78">
+  <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>أنون — متجر إلكتروني عراقي | الدفع عند الاستلام</title>
+  <title>السوق الكبير — تسوق إلكتروني في العراق | الدفع عند الاستلام</title>
 
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo/logo.svg">
   <link rel="shortcut icon" href="/assets/images/logo/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="/assets/images/logo/icon-192.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,12 +33,8 @@
             — الدفع نقداً عند الاستلام (بالدينار العراقي د.ع)
           </p>
         </div>
-
-        <div class="header-top-actions" style="display:flex;align-items:center;gap:10px;">
-          <a href="/admin" class="admin-quick-link">
-            <ion-icon name="settings-outline"></ion-icon>
-            <span>لوحة التحكم</span>
-          </a>
+        <div class="header-top-note">
+          <span>تسوق مباشر بدون تسجيل دخول</span>
         </div>
       </div>
     </div>
@@ -44,11 +42,11 @@
     <div class="header-main">
       <div class="container">
         <a href="/" class="header-logo">
-          <img src="/assets/images/logo/logo.svg" alt="شعار متجر أنون" width="120" height="36">
+          <img src="/assets/images/logo/logo.svg" alt="شعار السوق الكبير" width="175" height="40">
         </a>
 
         <div class="header-search-container">
-          <input type="search" id="searchInput" name="search" class="search-field" placeholder="ابحث عن أي منتج (ساعات، ملابس، أحذية، عطور...)">
+          <input type="search" id="searchInput" name="search" class="search-field" placeholder="ابحث في السوق الكبير (ساعات، ملابس، أحذية، عطور...)">
           <button type="button" id="searchBtn" class="search-btn" aria-label="بحث">
             <ion-icon name="search-outline"></ion-icon>
           </button>
@@ -127,7 +125,7 @@
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
       <div class="menu-top">
-        <h2 class="menu-title">القائمة والأقسام</h2>
+        <h2 class="menu-title">أقسام السوق الكبير</h2>
         <button type="button" class="menu-close-btn" data-mobile-menu-close-btn aria-label="إغلاق">
           <ion-icon name="close-outline"></ion-icon>
         </button>
@@ -142,7 +140,6 @@
         <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="عطور وتجميل">عطور وتجميل</a></li>
         <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="إلكترونيات">إلكترونيات</a></li>
         <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="مستلزمات رياضية">مستلزمات رياضية</a></li>
-        <li class="menu-category"><a href="/admin" class="menu-title" style="color:#ff6b78;">لوحة التحكم المستقلة</a></li>
       </ul>
     </nav>
   </header>
@@ -246,7 +243,7 @@
     <div class="testimonials-box">
       <div class="container">
         <div class="service" style="width:100%;">
-          <h2 class="title">لماذا تتسوق من متجر أنون؟</h2>
+          <h2 class="title">لماذا تتسوق من السوق الكبير؟</h2>
           <div class="service-container">
             <div class="service-item">
               <div class="service-icon"><ion-icon name="cash-outline"></ion-icon></div>
@@ -287,8 +284,7 @@
     <div class="footer-bottom">
       <div class="container">
         <p class="copyright">
-          جميع الحقوق محفوظة &copy; <a href="/">متجر أنون الإلكتروني</a> — الأسعار بالدينار العراقي (د.ع) |
-          <a href="/admin" style="color:#ff6b78;font-weight:700;">دخول لوحة التحكم</a>
+          جميع الحقوق محفوظة &copy; <a href="/">السوق الكبير</a> — الأسعار بالدينار العراقي (د.ع) والتوصيل لجميع محافظات العراق
         </p>
       </div>
     </div>
@@ -312,13 +308,13 @@
     <div class="drawer-footer">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <span style="font-weight:700;">المجموع الكلي:</span>
-        <strong id="cartSubtotalIqd" style="font-size:1.2rem;color:#e6515f;">0 د.ع</strong>
+        <strong id="cartSubtotalIqd" style="font-size:1.2rem;color:#ea580c;">0 د.ع</strong>
       </div>
       <button type="button" class="primary-cta" id="openCheckoutBtn">إتمام الطلب (الدفع عند الاستلام)</button>
     </div>
   </aside>
 
-  <!-- CHECKOUT MODAL (Cash on Delivery - Manual Name, Phone, Address) -->
+  <!-- CHECKOUT MODAL -->
   <div class="center-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="إتمام الطلب">
     <div class="center-modal-card">
       <div class="drawer-header">
@@ -369,10 +365,10 @@
             <ion-icon name="checkmark-outline"></ion-icon>
           </div>
           <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">تم استلام طلبك بنجاح!</h3>
-          <p style="color:#495057;font-size:0.92rem;">سيتواصل معك فريقنا لتأكيد التوصيل إلى عنوانك.</p>
+          <p style="color:#495057;font-size:0.92rem;">سيتواصل معك فريق السوق الكبير لتأكيد التوصيل إلى عنوانك.</p>
           <div class="order-number-badge" id="confirmedOrderNumber">طلب-1001</div>
           <p style="font-size:0.95rem;margin-bottom:18px;">
-            المبلغ المطلوب عند الاستلام: <strong id="confirmedOrderTotal" style="color:#e6515f;"></strong>
+            المبلغ المطلوب عند الاستلام: <strong id="confirmedOrderTotal" style="color:#ea580c;"></strong>
           </p>
           <button type="button" id="closeSuccessBtn" class="primary-cta">متابعة التسوق</button>
         </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anon-arabic-store-v2';
+const CACHE_NAME = 'alsouq-alkabeer-v3';
 const SHELL_ASSETS = [
   '/',
   '/css/store.css',
