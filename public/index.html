@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ff6b78">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>أنون — متجر إلكتروني عراقي | الدفع عند الاستلام</title>
+
+  <link rel="shortcut icon" href="/assets/images/logo/favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+
+<body>
+  <div class="overlay" data-overlay></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <div class="header-alert-news">
+          <p>
+            <b>توصيل سريع لجميع محافظات العراق</b>
+            — الدفع نقداً عند الاستلام (بالدينار العراقي د.ع)
+          </p>
+        </div>
+
+        <div class="header-top-actions" style="display:flex;align-items:center;gap:10px;">
+          <a href="/admin" class="admin-quick-link">
+            <ion-icon name="settings-outline"></ion-icon>
+            <span>لوحة التحكم</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container">
+        <a href="/" class="header-logo">
+          <img src="/assets/images/logo/logo.svg" alt="شعار متجر أنون" width="120" height="36">
+        </a>
+
+        <div class="header-search-container">
+          <input type="search" id="searchInput" name="search" class="search-field" placeholder="ابحث عن أي منتج (ساعات، ملابس، أحذية، عطور...)">
+          <button type="button" id="searchBtn" class="search-btn" aria-label="بحث">
+            <ion-icon name="search-outline"></ion-icon>
+          </button>
+        </div>
+
+        <div class="header-user-actions">
+          <button type="button" class="action-btn" data-show-wishlist aria-label="المفضلة">
+            <ion-icon name="heart-outline"></ion-icon>
+            <span class="count" data-wish-count>0</span>
+          </button>
+
+          <button type="button" class="action-btn" data-open-cart aria-label="سلة التسوق">
+            <ion-icon name="bag-handle-outline"></ion-icon>
+            <span class="count" data-cart-count>0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="desktop-navigation-menu">
+      <div class="container">
+        <ul class="desktop-menu-category-list">
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="">الرئيسية</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="ملابس رجالية">ملابس رجالية</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="ملابس نسائية">ملابس نسائية</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="أحذية">أحذية</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="ساعات">ساعات</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="عطور وتجميل">عطور وتجميل</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="مجوهرات وإكسسوارات">إكسسوارات</a>
+          </li>
+          <li class="menu-category">
+            <a href="#productsSection" class="menu-title" data-select-category="إلكترونيات">إلكترونيات</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Mobile Bottom Bar (Android App Friendly) -->
+    <div class="mobile-bottom-navigation">
+      <button type="button" class="action-btn" data-mobile-menu-open-btn aria-label="القائمة">
+        <ion-icon name="menu-outline"></ion-icon>
+      </button>
+
+      <button type="button" class="action-btn" data-open-cart aria-label="السلة">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        <span class="count" data-cart-count>0</span>
+      </button>
+
+      <a href="#productsSection" class="action-btn" data-select-category="" aria-label="الرئيسية">
+        <ion-icon name="home-outline"></ion-icon>
+      </a>
+
+      <button type="button" class="action-btn" data-show-wishlist aria-label="المفضلة">
+        <ion-icon name="heart-outline"></ion-icon>
+        <span class="count" data-wish-count>0</span>
+      </button>
+
+      <button type="button" class="action-btn" data-mobile-menu-open-btn aria-label="الأقسام">
+        <ion-icon name="grid-outline"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-navigation-menu has-scrollbar" data-mobile-menu>
+      <div class="menu-top">
+        <h2 class="menu-title">القائمة والأقسام</h2>
+        <button type="button" class="menu-close-btn" data-mobile-menu-close-btn aria-label="إغلاق">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <ul class="mobile-menu-category-list">
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="">جميع المنتجات</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="ملابس رجالية">ملابس رجالية</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="ملابس نسائية">ملابس نسائية</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="أحذية">أحذية</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="ساعات">ساعات</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="مجوهرات وإكسسوارات">مجوهرات وإكسسوارات</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="عطور وتجميل">عطور وتجميل</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="إلكترونيات">إلكترونيات</a></li>
+        <li class="menu-category"><a href="#productsSection" class="menu-title" data-select-category="مستلزمات رياضية">مستلزمات رياضية</a></li>
+        <li class="menu-category"><a href="/admin" class="menu-title" style="color:#ff6b78;">لوحة التحكم المستقلة</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO BANNER -->
+    <div class="banner">
+      <div class="container">
+        <div class="slider-container has-scrollbar">
+          <div class="slider-item">
+            <img src="/assets/images/banner-1.jpg" alt="تشكيلة الأزياء العصرية" class="banner-img">
+            <div class="banner-content">
+              <p class="banner-subtitle">تسوق بدون تسجيل دخول</p>
+              <h2 class="banner-title">أحدث تشكيلات الأزياء والعطور</h2>
+              <p class="banner-text">الأسعار تبدأ من <b>18,000</b> د.ع — والدفع عند الاستلام</p>
+              <a href="#productsSection" class="banner-btn">تسوق الآن</a>
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <img src="/assets/images/banner-2.jpg" alt="إكسسوارات وساعات فاخرة" class="banner-img">
+            <div class="banner-content">
+              <p class="banner-subtitle">عروض مميزة</p>
+              <h2 class="banner-title">ساعات وإكسسوارات راقية</h2>
+              <p class="banner-text">توصيل لباب البيت في بغداد والمحافظات</p>
+              <a href="#productsSection" class="banner-btn" data-select-category="ساعات">تصفح الساعات</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY STRIP -->
+    <div class="category">
+      <div class="container">
+        <div class="category-item-container has-scrollbar" id="categoryStrip"></div>
+      </div>
+    </div>
+
+    <!-- PRODUCT CONTAINER -->
+    <div class="product-container">
+      <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar has-scrollbar" data-mobile-menu>
+          <div class="sidebar-category">
+            <div class="sidebar-top">
+              <h2 class="sidebar-title">التصنيفات</h2>
+              <button type="button" class="sidebar-close-btn" data-mobile-menu-close-btn aria-label="إغلاق">
+                <ion-icon name="close-outline"></ion-icon>
+              </button>
+            </div>
+            <ul class="sidebar-menu-category-list" id="sidebarCategoryList"></ul>
+          </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="product-box">
+          <!-- MINI SHOWCASE -->
+          <div class="product-minimal">
+            <div class="product-showcase">
+              <h2 class="title">وصل حديثاً</h2>
+              <div class="showcase-wrapper has-scrollbar">
+                <div class="showcase-container" id="newArrivalsColumn"></div>
+              </div>
+            </div>
+
+            <div class="product-showcase">
+              <h2 class="title">الأكثر تميزاً</h2>
+              <div class="showcase-wrapper has-scrollbar">
+                <div class="showcase-container" id="featuredColumn"></div>
+              </div>
+            </div>
+
+            <div class="product-showcase">
+              <h2 class="title">الأعلى تقييماً</h2>
+              <div class="showcase-wrapper has-scrollbar">
+                <div class="showcase-container" id="topRatedColumn"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEAL OF THE DAY -->
+          <div class="product-featured">
+            <h2 class="title">عروض اليوم المميزة</h2>
+            <div class="showcase-wrapper has-scrollbar" id="dealsContainer"></div>
+          </div>
+
+          <!-- MAIN PRODUCT GRID -->
+          <div class="product-main" id="productsSection">
+            <h2 class="title" id="gridSectionTitle">جميع المنتجات</h2>
+            <div class="filter-chips-bar" id="filterChipsBar"></div>
+            <div class="product-grid" id="mainProductGrid">
+              <div class="empty-state-box">جاري تحميل المنتجات...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES & TRUST SECTION -->
+    <div class="testimonials-box">
+      <div class="container">
+        <div class="service" style="width:100%;">
+          <h2 class="title">لماذا تتسوق من متجر أنون؟</h2>
+          <div class="service-container">
+            <div class="service-item">
+              <div class="service-icon"><ion-icon name="cash-outline"></ion-icon></div>
+              <div class="service-content">
+                <h3 class="service-title">الدفع عند الاستلام</h3>
+                <p class="service-desc">ادفع نقداً للمندوب بالدينار العراقي عند استلام طلبك وفحصه</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <div class="service-icon"><ion-icon name="rocket-outline"></ion-icon></div>
+              <div class="service-content">
+                <h3 class="service-title">توصيل لجميع المحافظات</h3>
+                <p class="service-desc">بغداد والمحافظات خلال 24 إلى 72 ساعة</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <div class="service-icon"><ion-icon name="flash-outline"></ion-icon></div>
+              <div class="service-content">
+                <h3 class="service-title">طلب فوري بدون تسجيل</h3>
+                <p class="service-desc">لا حاجة لإنشاء حساب أو كلمة مرور، أدخل اسمك وعنوانك واطلب فوراً</p>
+              </div>
+            </div>
+            <div class="service-item">
+              <div class="service-icon"><ion-icon name="phone-portrait-outline"></ion-icon></div>
+              <div class="service-content">
+                <h3 class="service-title">متوافق مع تطبيقات الأندرويد</h3>
+                <p class="service-desc">تصفح سريع ومثالي على الهواتف وتطبيقات الأندرويد</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-bottom">
+      <div class="container">
+        <p class="copyright">
+          جميع الحقوق محفوظة &copy; <a href="/">متجر أنون الإلكتروني</a> — الأسعار بالدينار العراقي (د.ع) |
+          <a href="/admin" style="color:#ff6b78;font-weight:700;">دخول لوحة التحكم</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+    <div class="drawer-header">
+      <h2 class="drawer-title">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+        <span>سلة التسوق</span>
+      </h2>
+      <button type="button" class="icon-close-btn" id="closeCartBtn" aria-label="إغلاق السلة">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartDrawerBody"></div>
+
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="font-weight:700;">المجموع الكلي:</span>
+        <strong id="cartSubtotalIqd" style="font-size:1.2rem;color:#e6515f;">0 د.ع</strong>
+      </div>
+      <button type="button" class="primary-cta" id="openCheckoutBtn">إتمام الطلب (الدفع عند الاستلام)</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL (Cash on Delivery - Manual Name, Phone, Address) -->
+  <div class="center-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="إتمام الطلب">
+    <div class="center-modal-card">
+      <div class="drawer-header">
+        <h2 class="drawer-title">إتمام الطلب — الدفع عند الاستلام</h2>
+        <button type="button" class="icon-close-btn" id="closeCheckoutBtn" aria-label="إغلاق">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="center-modal-body">
+        <div id="checkoutFormSection">
+          <div class="cod-notice">
+            <ion-icon name="cash-outline" style="font-size:1.4rem;flex-shrink:0;"></ion-icon>
+            <span>طريقة الدفع: الدفع نقداً عند الاستلام (لا يتطلب بطاقة بنكية أو تسجيل دخول)</span>
+          </div>
+
+          <div id="checkoutOrderSummary" style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:10px;padding:12px;margin-bottom:16px;"></div>
+
+          <div id="checkoutErrorMsg" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:0.88rem;font-weight:700;"></div>
+
+          <form id="checkoutForm">
+            <div class="form-group">
+              <label class="form-label" for="customerName">الاسم الكامل *</label>
+              <input type="text" id="customerName" class="form-input" placeholder="مثال: علي حسن كريم" required minlength="2">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customerPhone">رقم الهاتف *</label>
+              <input type="tel" inputmode="tel" id="customerPhone" class="form-input" placeholder="مثال: 07701234567" required minlength="8" dir="ltr" style="text-align:right;">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customerAddress">العنوان الكامل (يكتب يدوياً) *</label>
+              <textarea id="customerAddress" class="form-textarea" rows="3" placeholder="اكتب المحافظة، المنطقة، الشارع، وأقرب نقطة دالة..." required minlength="5"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customerNotes">ملاحظات إضافية (اختياري)</label>
+              <input type="text" id="customerNotes" class="form-input" placeholder="وقت التوصيل المفضل أو أي تفاصيل أخرى">
+            </div>
+
+            <button type="submit" id="submitOrderBtn" class="primary-cta">تأكيد الطلب (الدفع عند الاستلام)</button>
+          </form>
+        </div>
+
+        <div id="checkoutSuccessSection" class="order-success-box" style="display:none;">
+          <div class="order-success-icon">
+            <ion-icon name="checkmark-outline"></ion-icon>
+          </div>
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:6px;">تم استلام طلبك بنجاح!</h3>
+          <p style="color:#495057;font-size:0.92rem;">سيتواصل معك فريقنا لتأكيد التوصيل إلى عنوانك.</p>
+          <div class="order-number-badge" id="confirmedOrderNumber">طلب-1001</div>
+          <p style="font-size:0.95rem;margin-bottom:18px;">
+            المبلغ المطلوب عند الاستلام: <strong id="confirmedOrderTotal" style="color:#e6515f;"></strong>
+          </p>
+          <button type="button" id="closeSuccessBtn" class="primary-cta">متابعة التسوق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="center-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+    <div class="center-modal-card">
+      <div class="drawer-header">
+        <h2 class="drawer-title">تفاصيل المنتج</h2>
+        <button type="button" class="icon-close-btn" id="closeQuickViewBtn" aria-label="إغلاق">
+          <ion-icon name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="center-modal-body" id="quickViewBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner-floating" id="floatingToast"></div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+
+</html>

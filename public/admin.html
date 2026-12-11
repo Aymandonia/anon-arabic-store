@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f172a">
+  <title>لوحة التحكم المستقلة — متجر أنون</title>
+  <link rel="shortcut icon" href="/assets/images/logo/favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/images/logo/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+  <div class="admin-shell">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="brand-box">
+        <div>
+          <div class="brand-title">لوحة تحكم أنون</div>
+          <div class="brand-sub">إدارة الطلبات والمنتجات (بدون تسجيل دخول)</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button type="button" class="nav-btn active" data-tab-btn="orders">
+          <ion-icon name="receipt-outline"></ion-icon>
+          <span>استقبال الطلبات</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab-btn="products">
+          <ion-icon name="cube-outline"></ion-icon>
+          <span>إدارة المنتجات</span>
+        </button>
+        <a href="/" target="_blank" class="nav-btn">
+          <ion-icon name="storefront-outline"></ion-icon>
+          <span>فتح المتجر</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="admin-main">
+      <div class="top-bar">
+        <h1 class="page-title">إدارة المتجر الإلكتروني (د.ع)</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="refreshAllBtn" class="btn">
+            <ion-icon name="refresh-outline"></ion-icon>
+            <span>تحديث الآن</span>
+          </button>
+          <button type="button" id="openAddProductBtn" class="btn btn-primary">
+            <ion-icon name="add-circle-outline"></ion-icon>
+            <span>رفع منتج جديد</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">طلبات قيد الانتظار</div>
+          <div class="kpi-value" id="kpiPendingOrders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي الطلبات</div>
+          <div class="kpi-value" id="kpiTotalOrders">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المبيعات النشطة</div>
+          <div class="kpi-value" id="kpiOrderVolume">0 د.ع</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">المنتجات المعروضة</div>
+          <div class="kpi-value" id="kpiTotalProducts">0</div>
+        </div>
+      </section>
+
+      <!-- ORDERS SECTION -->
+      <section id="ordersSection" class="panel-card">
+        <div class="toolbar">
+          <h2 style="font-size:1.15rem;font-weight:800;">الطلبات الواردة (الدفع عند الاستلام)</h2>
+          <div class="filter-pills">
+            <button type="button" class="pill-btn active" data-filter-status="">الكل</button>
+            <button type="button" class="pill-btn" data-filter-status="pending">قيد الانتظار</button>
+            <button type="button" class="pill-btn" data-filter-status="confirmed">تم التأكيد</button>
+            <button type="button" class="pill-btn" data-filter-status="shipping">قيد التوصيل</button>
+            <button type="button" class="pill-btn" data-filter-status="delivered">تم التسليم</button>
+            <button type="button" class="pill-btn" data-filter-status="cancelled">ملغي</button>
+          </div>
+        </div>
+        <div id="ordersListContainer" class="orders-list">جاري تحميل الطلبات...</div>
+      </section>
+
+      <!-- PRODUCTS SECTION -->
+      <section id="productsSection" class="panel-card" style="display:none;">
+        <div class="toolbar">
+          <h2 style="font-size:1.15rem;font-weight:800;">المنتجات (رفع، تعديل، حذف)</h2>
+          <input type="search" id="adminProductSearch" class="field-control" style="max-width:300px;" placeholder="ابحث عن منتج أو تصنيف...">
+        </div>
+        <div id="adminProductsGrid" class="products-grid-admin">جاري تحميل المنتجات...</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD / EDIT PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="productModalTitle" style="font-size:1.15rem;font-weight:800;">رفع منتج جديد</h2>
+        <button type="button" id="closeProductModalBtn" class="btn" style="padding:6px 10px;" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <form id="productForm">
+          <div class="field-row">
+            <label class="field-label" for="prodTitle">اسم المنتج *</label>
+            <input type="text" id="prodTitle" class="field-control" required placeholder="مثال: ساعة يد جلدية فاخرة">
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label class="field-label" for="prodCategory">التصنيف *</label>
+              <select id="prodCategory" class="field-control" required>
+                <option value="ملابس رجالية">ملابس رجالية</option>
+                <option value="ملابس نسائية">ملابس نسائية</option>
+                <option value="أحذية">أحذية</option>
+                <option value="ساعات">ساعات</option>
+                <option value="مجوهرات وإكسسوارات">مجوهرات وإكسسوارات</option>
+                <option value="عطور وتجميل">عطور وتجميل</option>
+                <option value="إلكترونيات">إلكترونيات</option>
+                <option value="مستلزمات رياضية">مستلزمات رياضية</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="prodStock">الكمية المتوفرة *</label>
+              <input type="number" id="prodStock" class="field-control" min="0" value="10" required>
+            </div>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label class="field-label" for="prodPrice">السعر بالدينار العراقي (د.ع) *</label>
+              <input type="number" id="prodPrice" class="field-control" min="250" step="250" required placeholder="مثال: 35000">
+            </div>
+
+            <div class="field-row">
+              <label class="field-label" for="prodOldPrice">السعر قبل الخصم (اختياري)</label>
+              <input type="number" id="prodOldPrice" class="field-control" min="250" step="250" placeholder="مثال: 45000">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="prodBadge">شارة العرض (اختياري)</label>
+            <input type="text" id="prodBadge" class="field-control" placeholder="مثال: جديد، خصم 20%، الأكثر مبيعاً">
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="prodDescription">وصف المنتج</label>
+            <textarea id="prodDescription" class="field-control" rows="3" placeholder="اكتب مواصفات ومميزات المنتج..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <label class="field-label">صورة المنتج (ارفع من جهازك أو أدخل رابطاً) *</label>
+            <div class="upload-zone">
+              <input type="file" id="prodFileInput" accept="image/*" style="max-width:100%;">
+              <div id="uploadStatusText" style="font-size:0.82rem;color:#64748b;margin-top:6px;">اختر صورة من الهاتف أو الحاسوب ليتم حفظها مباشرة</div>
+              <img id="prodImagePreview" class="image-preview" alt="معاينة الصورة" style="display:none;">
+            </div>
+            <input type="text" id="prodImageUrl" class="field-control" style="margin-top:8px;" required placeholder="/assets/images/products/1.jpg" dir="ltr">
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-item"><input type="checkbox" id="prodFeatured" checked> منتج مميز</label>
+            <label class="checkbox-item"><input type="checkbox" id="prodNewArrival" checked> وصل حديثاً</label>
+            <label class="checkbox-item"><input type="checkbox" id="prodDeal"> عرض اليوم</label>
+          </div>
+
+          <button type="submit" id="saveProductBtn" class="btn btn-primary" style="width:100%;padding:12px;">حفظ المنتج</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="adminToast"></div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+
+</html>
