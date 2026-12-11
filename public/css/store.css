@@ -110,6 +110,29 @@ button, a, [role="button"], .chip {
     font-size: 30px;
     color: var(--brand-accent);
     padding: 4px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-user-actions .count {
+    position: absolute;
+    top: -4px;
+    left: -5px;
+    right: auto;
+    background: var(--brand-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .desktop-navigation-menu {
@@ -178,15 +201,19 @@ button, a, [role="button"], .chip {
 }
 
 @media (min-width: 570px) {
+  .slider-item {
+    height: 400px !important;
+  }
+
   .banner-content {
     left: 36px;
     right: auto;
     bottom: auto;
     top: 50%;
     transform: translateY(-50%);
-    max-width: 400px;
-    padding: 24px 26px;
-    background: rgba(255, 255, 255, 0.9) !important;
+    max-width: 380px;
+    padding: 20px 24px;
+    background: rgba(255, 255, 255, 0.92) !important;
   }
 }
 
@@ -226,6 +253,20 @@ button, a, [role="button"], .chip {
   .product-minimal .showcase-container {
     min-width: 100% !important;
     width: 100% !important;
+  }
+
+  .product-minimal .price-box {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .product-minimal .price,
+  .product-minimal .price-box del {
+    white-space: nowrap;
+  }
+
+  .sidebar-accordion-menu {
+    gap: 8px;
   }
 }
 
